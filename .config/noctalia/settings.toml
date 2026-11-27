@@ -1,0 +1,318 @@
+config_version = 15
+
+[bar]
+order = [ "top" ]
+
+    [bar.top]
+    background_opacity = 0.71999998390674591
+    center = [ "clock", "active_window" ]
+    enabled = true
+    end = [
+        "tray",
+        "group:g1",
+        "notifications",
+        "clipboard",
+        "network",
+        "bluetooth",
+        "volume",
+        "control-center",
+        "session"
+    ]
+    font_family = "FantasqueSansM Nerd Font Mono"
+    font_scale = 1.2499999795109034
+    font_weight = 400
+    shadow = false
+    start = [ "launcher", "screenshot", "workspaces", "media" ]
+    thickness = 32
+    widget_spacing = 16
+
+        [[bar.top.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border = "outline"
+        enabled = true
+        fill = "surface"
+        foreground = "#6FD9ED"
+        id = "g1"
+        members = [ "cpu", "sysmon", "ram", "temp" ]
+        opacity = 1.0
+        padding = 8.0
+        widget_spacing = 8
+
+[control_center]
+sidebar = "full"
+sidebar_section = "full"
+width = 600
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [
+    "desktop-widget-0000000000000001",
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000004"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 64.0
+    box_width = 2176.0
+    cx = 1097.0
+    cy = 1161.0
+    output = "DP-1"
+    placement_height = 1234.0
+    placement_width = 2194.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        background_color = "surface"
+        background_opacity = 0.0
+        background_padding = 0
+        background_radius = 16
+        bands = 64
+        centered = false
+        color_1 = "#FFC0A4"
+        color_2 = "tertiary"
+        mirrored = false
+        reversed = false
+        show_when_idle = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 752.0
+    box_width = 960.0
+    cx = 1408.0
+    cy = 204.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = false
+        background_opacity = 0.44
+        bar_width = 0.80000000000000004
+        bloom_intensity = 0.30000000000000004
+        inner_diameter = 0.70000000000000007
+        primary_color = "secondary"
+        ring_opacity = 0.80000000000000004
+        rotation_speed = 0.10000000000000001
+        secondary_color = "primary"
+        sensitivity = 1.5
+        visualization_mode = "bars_rings"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 752.0
+    box_width = 960.0
+    cx = 1609.0
+    cy = 233.0
+    output = "DP-1"
+    placement_height = 1234.0
+    placement_width = 2194.0
+    rotation = -0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        background_opacity = 0.44
+        bar_width = 0.80000000000000004
+        bloom_intensity = 0.30000000000000004
+        inner_diameter = 0.70000000000000007
+        primary_color = "secondary"
+        ring_opacity = 0.80000000000000004
+        rotation_speed = 0.10000000000000001
+        secondary_color = "primary"
+        sensitivity = 1.5
+        visualization_mode = "bars_rings"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 64.0
+    box_width = 1888.0
+    cx = 960.0
+    cy = 1020.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background = false
+        background_color = "surface"
+        background_opacity = 0.0
+        background_padding = 0
+        background_radius = 16
+        bands = 64
+        centered = false
+        color_1 = "#FFC0A4"
+        color_2 = "tertiary"
+        mirrored = false
+        reversed = false
+        show_when_idle = true
+
+[dock]
+background_opacity = 0.54999998770654202
+enabled = true
+icon_size = 32
+item_spacing = 0
+launcher_position = "start"
+main_axis_padding = 10
+position = "left"
+radius = 8
+radius_bottom_left = 16
+shadow = false
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1097.0
+    cy = 1052.0
+    output = "DP-1"
+    placement_height = 1234.0
+    placement_width = 2194.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 807.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = true
+force = true
+temperature_day = 2800
+
+[shell]
+app_icon_color = "secondary"
+
+    [shell.panel]
+    open_near_click_control_center = true
+    open_near_click_session = true
+    transparency_mode = "soft"
+
+[theme]
+builtin = "Catppuccin"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "m3-rainbow"
+
+[wallpaper]
+directory = "/home/ashe/pics"
+
+    [wallpaper.default]
+    path = "/home/ashe/pics/_Wallpapers/Spoiler-Free/ashe-gillian-edit_dark.jpg"
+
+    [wallpaper.last]
+    path = "/home/ashe/pics/_Wallpapers/Spoiler-Free/ashe-gillian-edit_dark.jpg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/ashe/pics/_Wallpapers/Spoiler-Free/ashe-gillian-edit_dark.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/ashe/pics/_Wallpapers/Spoiler-Free/ashe-gillian-edit_dark.jpg"
+
+[widget.active_window]
+anchor = true
+color = "primary"
+max_length = 600
+title_scroll = "on_hover"
+
+[widget.audio_visualizer]
+anchor = true
+bands = 64
+centered = false
+color_1 = "secondary"
+color_2 = "tertiary"
+mirrored = false
+show_when_idle = true
+width = 1280
+
+[widget.media]
+art_size = 32
+artist_first = true
+capsule = true
+capsule_foreground = "secondary"
+capsule_radius = 4
+hide_album_art = true
+max_length = 350
+show_progress = true
+title_scroll = "on_hover"
+
+    [widget.media.actions]
+    middle = "media toggle"
+    right = "settings-open-widget"
+    scroll_down = "media next"
+    scroll_up = "media previous"
+
+[widget.network]
+show_label = false
+
+[widget.screenshot.actions]
+middle = "screenshot-annotate"
+scroll_down = "annotate"
+
+[widget.sysmon]
+stat = "gpu_usage"
+
+[widget.tray]
+drawer = true
+drawer_columns = 5
+
+[widget.workspaces]
+active_pill_size = 2.25
