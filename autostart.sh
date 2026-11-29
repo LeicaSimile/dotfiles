@@ -5,9 +5,6 @@ function run {
   fi
 }
 
-# Bar
-run waybar
-
 # Automount drives
 run udiskie
 
@@ -15,9 +12,5 @@ run udiskie
 #run nm-applet
 
 # Night mode
-run gammastep -P -O 3000K
+# run gammastep -P -O 3000K
 
-# Music
-run mpd
-sleep 5
-run mpdas
