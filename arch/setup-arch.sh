@@ -31,7 +31,8 @@ arch-chroot /mnt
 sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 
 # Install packages
-cat packages.txt | pacman -Sy
+# TODO: get packages.txt from git repo
+cat packages.txt | grep -v '^#' | cut -d'#' -f1 | pacman -Sy
 
 # Set timezone and sync clock
 ln -sf /usr/share/zoneinfo/America/Toronto /etc/localtime

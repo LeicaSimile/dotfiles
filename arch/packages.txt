@@ -1,0 +1,31 @@
+# CPU firmware
+amd-ucode
+
+# GPU drivers
+nvidia-open
+
+# Bootloader
+limine
+efibootmgr
+
+# Network
+openssh
+dhcpcd
+networkmanager
+
+# Audio
+pipewire
+pipewire-pulse
+wireplumber
+
+# Desktop/themes
+niri
+noctalia
+noctalia-greeter
+terminus-font
+xwayland-satellite
+
+# Other apps
+alacritty  # terminal
+steam
+udiskie  # Automount drives
