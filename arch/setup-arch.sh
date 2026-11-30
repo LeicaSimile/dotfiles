@@ -31,6 +31,7 @@ arch-chroot /mnt
 sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 
 # Install packages
+# TODO: install AUR package manager and AUR repos
 # TODO: get packages.txt from git repo
 cat packages.txt | grep -v '^#' | cut -d'#' -f1 | pacman -Sy
 
