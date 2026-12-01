@@ -25,7 +25,10 @@ noctalia-greeter
 terminus-font
 xwayland-satellite
 
+# System utilities
+less
+udiskie  # Automount drives
+
 # Other apps
 alacritty  # terminal
 steam
-udiskie  # Automount drives
