@@ -1,40 +1,87 @@
 #!/bin/sh
+INSTALL_DISK="/dev/nvme0n1"
+PART_ROOT="${INSTALL_DISK}p2"
+PART_BOOT="${INSTALL_DISK}p1"
+MAIN_USER="ashe"
 
 # Starting on ISO
 setfont ter-132b
 timedatectl
 
 # WARNING: This code block clears the disk and formats new partitions
-#sgdisk --zap-all /dev/nvme0n1
-#parted --script /dev/nvme0n1 \
+#sgdisk --zap-all "$INSTALL_DISK"
+#parted --script "$INSTALL_DISK" \
 #	mklabel gpt \
 #	mkpart ESP fat32 1MiB 2049MiB \
 #	set 1 esp on \
 #	mkpart linuxos btrfs 2050MiB 100%
 
-#mkfs.fat -F 32 /dev/nvme0n1p1
+#mkfs.fat -F 32 "PART_BOOT"
 # END of disk clearing block
 
-mount /dev/nvme0n1p2 /mnt
-mount --mkdir /dev/nvme0n1p1 /mnt/boot
+mount "$PART_ROOT" /mnt
+mount --mkdir "$PART_BOOT" /mnt/boot
 
 # Install kernel and base system packages
-pacstrap -K /mnt base base-devel linux linux-firmware sudo git gvim
+pacstrap -K /mnt base base-devel linux linux-firmware sudo git
 
-# Generate fstab config
+# Init fstab config
 genfstab -U /mnt >> /mnt/etc/fstab
 
-# Switch to new /root disk
+# Switch to new root disk "/"
 arch-chroot /mnt
+
+# Mount other drives
+USER_ID="$(id -i $MAIN_USER)"
+mount --mkdir -o uid=${USER_ID},gid=${USER_ID} /dev/sda2 /mnt/warden
+mount --mkdir -o uid=${USER_ID},gid=${USER_ID} /dev/sdb2 /mnt/royeaux
+genfstab -U /mnt/warden >> /etc/fstab
+genfstab -U /mnt/royeaux >> /etc/fstab
 
 # Enable pacman repositories
 sed -i '/\[extra-testing\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 
 # Install packages
+TO_INSTALL="
+# CPU firmware
+amd-ucode
+
+# GPU drivers
+nvidia-open
+
+# Bootloader
+limine
+efibootmgr
+
+# Network
+openssh
+dhcpcd
+networkmanager
+
+# Audio
+pipewire
+pipewire-pulse
+wireplumber
+
+# Desktop/themes
+niri
+noctalia
+noctalia-greeter
+terminus-font
+xwayland-satellite
+
+# System utilities
+less
+gvim  # vim that allows you to copy to clipboard
+udiskie  # Automount drives
+
+# Other apps
+alacritty  # terminal
+steam
+"
 # TODO: install AUR package manager and AUR repos
-# TODO: get packages.txt from git repo
-cat packages.txt | grep -v '^#' | cut -d'#' -f1 | pacman -Sy
+echo "$TO_INSTALL" | grep -v '^#' | cut -d'#' -f1 | pacman -Sy
 
 # Set timezone and sync clock
 ln -sf /usr/share/zoneinfo/America/Toronto /etc/localtime
@@ -52,7 +99,7 @@ echo sister-nightingale > /etc/hostname
 echo "Hostname $(cat /etc/hostname)"
 
 # Set up user
-useradd -mG wheel ashe
+useradd -mG wheel "$MAIN_USER"
 
 # Change /etc/sudoers to let users in wheel group run anything
 cp /etc/sudoers /etc/sudoers.new
