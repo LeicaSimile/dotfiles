@@ -149,6 +149,15 @@ else
   echo "ERROR: could not set greetd config at: $GREETD_CONF"
 fi
 
+# Set NVIDIA config
+# Helps with GPU spikes with niri - https://github.com/niri-wm/niri/issues/2516
+echo -e "options nvidia_drm modeset=1
+options nvidia NVreg_EnableGpuFirmware=1
+options nvidia NVreg_PreserveVideoMemoryAllocations=1
+options nvidia NVreg_RegistryDwords=\"PowerMizerEnable=0x1; PowerMizerDefault=0x1; PowerMizerDefaultAC=0x1; PerfLevelSrc=0x2222\"" > /etc/modprobe.d/nvidia.conf
+
+mkinitcpio -P
+
 # Enable services
 systemctl enable bluetooth
 systemctl enable dhcpcd
