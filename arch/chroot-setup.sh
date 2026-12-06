@@ -102,4 +102,9 @@ curl -o $SCRIPT_DEST https://raw.githubusercontent.com/LeicaSimile/dotfiles/refs
 chmod +x $SCRIPT_DEST
 chown ${MAIN_USER}:${MAIN_USER} $SCRIPT_DEST
 
+echo "Set root password:"
+passwd
+echo "Set password for ${MAIN_USER}:"
+passwd $MAIN_USER
+
 echo "chroot setup script finished! You just need to run one more script as your regular user: $SCRIPT_DEST"
