@@ -90,10 +90,16 @@ fi
 
 #mkinitcpio -P
 
-# Enable services
+echo "Enabling services..."
 systemctl enable bluetooth
 systemctl enable dhcpcd
 systemctl enable greetd
 systemctl enable NetworkManager
 
-echo "chroot setup script finished!"
+SCRIPT_DEST=/home/$MAIN_USER/user-setup.sh
+echo "Cloning user setup script to: $SCRIPT_DEST"
+curl -o $SCRIPT_DEST https://raw.githubusercontent.com/LeicaSimile/dotfiles/refs/heads/main/arch/user-setup.sh
+chmod +x $SCRIPT_DEST
+chown ${MAIN_USER}:${MAIN_USER} $SCRIPT_DEST
+
+echo "chroot setup script finished! You just need to run one more script as your regular user: $SCRIPT_DEST"
