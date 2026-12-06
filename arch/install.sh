@@ -43,7 +43,7 @@ useradd -mG wheel "$MAIN_USER"
 
 
 # Mount other drives
-USER_ID="$(id -i $MAIN_USER)"
+USER_ID="$(id -u $MAIN_USER)"
 mount --mkdir -o uid=${USER_ID},gid=${USER_ID} /dev/sda2 /mnt/warden
 mount --mkdir -o uid=${USER_ID},gid=${USER_ID} /dev/sdb2 /mnt/royeaux
 genfstab -U / > /etc/fstab
