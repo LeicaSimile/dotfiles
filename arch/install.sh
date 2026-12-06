@@ -31,7 +31,7 @@ umount /mnt
 mount -o compress=zstd:1,noatime,subvol=@ $PART_ROOT /mnt
 mount --mkdir -o noatime,subvol=@home $PART_ROOT /mnt/home
 mount --mkdir -o compress=zstd:1,noatime,subvol=@var_log $PART_ROOT /mnt/var/log
-mount --mkdir -o compress=zstd:1,noatime,subvol=@var_cache $PART_ROOT/mnt/var/cache
+mount --mkdir -o compress=zstd:1,noatime,subvol=@var_cache $PART_ROOT /mnt/var/cache
 #mount --mkdir -o compress=zstd:1,noatime,subvol=@snapshots $PART_ROOT /mnt/.snapshots
 mount --mkdir "$PART_BOOT" /mnt/boot
 
