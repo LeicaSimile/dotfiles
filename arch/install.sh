@@ -30,7 +30,7 @@ pacstrap -K /mnt base base-devel linux linux-firmware
 sed -i '/\[extra-testing\]/{s/^#//; n; s/^#//}' /mnt/etc/pacman.conf
 sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /mnt/etc/pacman.conf
 
-pacstrap -K /mnt base base-devel linux linux-firmware sudo git nvidia-open amd-ucode arch-install-scripts gvim limine efibootmgr openssh dhcpcd networkmanager bluez pipewire pipewire-pulse wireplumber noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup
+pacstrap -K /mnt base base-devel linux linux-firmware sudo git nvidia-open amd-ucode arch-install-scripts gvim limine efibootmgr openssh dhcpcd networkmanager bluez pipewire pipewire-pulse wireplumber noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup steam
 
 # Init fstab config
 genfstab -U /mnt >> /mnt/etc/fstab
@@ -162,5 +162,17 @@ systemctl enable bluetooth
 systemctl enable dhcpcd
 systemctl enable greetd
 systemctl enable NetworkManager
+
+# Set up userspace
+su $MAIN_USER
+mkdir ~/src
+cd ~/src
+git clone https://aur.archlinux.org/paru.git
+cd paru
+rustup default stable
+makepkg -si
+
+paru -Sy brave-bin umbriel-git
+
 
 echo "Setup script finished!"
