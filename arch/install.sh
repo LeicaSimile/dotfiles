@@ -20,13 +20,26 @@ timedatectl
 # END of disk clearing block
 
 mount "$PART_ROOT" /mnt
+
+btrfs subvolume create /mnt/@
+btrfs subvolume create /mnt/@home
+btrfs subvolume create /mnt/@var_log
+btrfs subvolume create /mnt/@var_cache
+btrfs subvolume create /mnt/@snapshots
+
+umount /mnt
+mount -o compress=zstd:1,noatime,subvol=@ $PART_ROOT /mnt
+mount --mkdir -o noatime,subvol=@home $PART_ROOT /mnt/home
+mount --mkdir -o compress=zstd:1,noatime,subvol=@var_log $PART_ROOT /mnt/var/log
+mount --mkdir -o compress=zstd:1,noatime,subvol=@var_cache $PART_ROOT/mnt/var/cache
+mount --mkdir -o compress=zstd:1,noatime,subvol=@snapshots $PART_ROOT /mnt/.snapshots
 mount --mkdir "$PART_BOOT" /mnt/boot
 
 # Enable pacman repositories
 sed -i '/\[extra-testing\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 
-pacstrap -K /mnt base base-devel linux linux-firmware sudo git curl nvidia-open amd-ucode arch-install-scripts gvim limine efibootmgr openssh dhcpcd networkmanager bluez pipewire pipewire-pulse wireplumber noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup steam
+pacstrap -K /mnt base base-devel linux linux-firmware sudo git curl nvidia-open lib32-nvidia-utils amd-ucode arch-install-scripts gvim limine efibootmgr snapper snap-pac btrfs-assistant openssh dhcpcd networkmanager bluez pipewire pipewire-pulse pipewire-jack wireplumber noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup steam
 
 # Init fstab config
 genfstab -U /mnt > /mnt/etc/fstab
@@ -35,4 +48,4 @@ genfstab -U /mnt > /mnt/etc/fstab
 curl -o /mnt/chroot-setup.sh https://raw.githubusercontent.com/LeicaSimile/dotfiles/refs/heads/main/arch/chroot-setup.sh
 chmod +x /mnt/chroot-setup.sh
 
-echo "ISO install script finished! Run `arch-chroot /mnt` and `./chroot-setup.sh` to continue setup..."
+echo "ISO install script finished! Run ./chroot-setup.sh as arch-chroot on /mnt to continue setup..."
