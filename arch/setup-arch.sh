@@ -16,14 +16,21 @@ timedatectl
 #	set 1 esp on \
 #	mkpart linuxos btrfs 2050MiB 100%
 
-#mkfs.fat -F 32 "PART_BOOT"
+#mkfs.fat -F 32 "$PART_BOOT"
+#mkfs.btrfs -L "linuxos" "$PART_ROOT"
 # END of disk clearing block
 
 mount "$PART_ROOT" /mnt
 mount --mkdir "$PART_BOOT" /mnt/boot
 
 # Install kernel and base system packages
-pacstrap -K /mnt base base-devel linux linux-firmware sudo git
+pacstrap -K /mnt base base-devel linux linux-firmware
+
+# Enable pacman repositories
+sed -i '/\[extra-testing\]/{s/^#//; n; s/^#//}' /mnt/etc/pacman.conf
+sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /mnt/etc/pacman.conf
+
+pacstrap -K /mnt base base-devel linux linux-firmware sudo git nvidia-open amd-ucode arch-install-scripts gvim limine efibootmgr openssh dhcpcd networkmanager bluez pipewire pipewire-pulse wireplumber noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup
 
 # Init fstab config
 genfstab -U /mnt >> /mnt/etc/fstab
@@ -31,25 +38,19 @@ genfstab -U /mnt >> /mnt/etc/fstab
 # Switch to new root disk "/"
 arch-chroot /mnt
 
+# Create user
+useradd -mG wheel "$MAIN_USER"
+
+
 # Mount other drives
 USER_ID="$(id -i $MAIN_USER)"
 mount --mkdir -o uid=${USER_ID},gid=${USER_ID} /dev/sda2 /mnt/warden
 mount --mkdir -o uid=${USER_ID},gid=${USER_ID} /dev/sdb2 /mnt/royeaux
-genfstab -U /mnt/warden >> /etc/fstab
-genfstab -U /mnt/royeaux >> /etc/fstab
+genfstab -U / > /etc/fstab
 
-# Enable pacman repositories
-sed -i '/\[extra-testing\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
-sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 
 # Install packages
 TO_INSTALL="
-# CPU firmware
-amd-ucode
-
-# GPU drivers
-nvidia-open
-
 # Bootloader
 limine
 efibootmgr
@@ -81,7 +82,7 @@ alacritty  # terminal
 steam
 "
 # TODO: install AUR package manager and AUR repos
-echo "$TO_INSTALL" | grep -v '^#' | cut -d'#' -f1 | pacman -Sy
+# echo "$TO_INSTALL" | grep -v '^#' | cut -d'#' -f1 | pacman -Sy
 
 # Set timezone and sync clock
 ln -sf /usr/share/zoneinfo/America/Toronto /etc/localtime
@@ -98,8 +99,6 @@ echo -e 'KEYMAP=us\nFONT=ter-132b\n' > /etc/vconsole.conf
 echo sister-nightingale > /etc/hostname
 echo "Hostname $(cat /etc/hostname)"
 
-# Set up user
-useradd -mG wheel "$MAIN_USER"
 
 # Change /etc/sudoers to let users in wheel group run anything
 cp /etc/sudoers /etc/sudoers.new
@@ -151,15 +150,17 @@ fi
 
 # Set NVIDIA config
 # Helps with GPU spikes with niri - https://github.com/niri-wm/niri/issues/2516
-echo -e "options nvidia_drm modeset=1
-options nvidia NVreg_EnableGpuFirmware=1
-options nvidia NVreg_PreserveVideoMemoryAllocations=1
-options nvidia NVreg_RegistryDwords=\"PowerMizerEnable=0x1; PowerMizerDefault=0x1; PowerMizerDefaultAC=0x1; PerfLevelSrc=0x2222\"" > /etc/modprobe.d/nvidia.conf
+#echo -e "options nvidia_drm modeset=1
+#options nvidia NVreg_EnableGpuFirmware=1
+#options nvidia NVreg_PreserveVideoMemoryAllocations=1
+#options nvidia NVreg_RegistryDwords=\"PowerMizerEnable=0x1; PowerMizerDefault=0x1; PowerMizerDefaultAC=0x1; PerfLevelSrc=0x2222\"" > /etc/modprobe.d/nvidia.conf
 
-mkinitcpio -P
+#mkinitcpio -P
 
 # Enable services
 systemctl enable bluetooth
 systemctl enable dhcpcd
 systemctl enable greetd
 systemctl enable NetworkManager
+
+echo "Setup script finished!"
