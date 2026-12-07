@@ -92,7 +92,8 @@ fi
 #options nvidia NVreg_PreserveVideoMemoryAllocations=1
 #options nvidia NVreg_RegistryDwords=\"PowerMizerEnable=0x1; PowerMizerDefault=0x1; PowerMizerDefaultAC=0x1; PerfLevelSrc=0x2222\"" > /etc/modprobe.d/nvidia.conf
 
-#mkinitcpio -P
+sed -i '/MODULES=()/s/()$/(nvidia nvidia_modeset nvidia_uvm nvidia_drm)' /etc/mkinitcpio.conf
+mkinitcpio -P
 
 echo "Enabling services..."
 systemctl enable bluetooth
