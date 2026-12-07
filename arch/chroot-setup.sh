@@ -58,7 +58,7 @@ echo -e "timeout: 10
 /Arch Linux
   protocol: linux
   path: boot():/vmlinuz-linux
-  cmdline: nvidia-drm.modeset=1 root=UUID=$ROOT_UUID rw rootfstype=btrfs
+  cmdline: nvidia-drm.modeset=1 root=UUID=$ROOT_UUID rw rootflags=subvol=@ rootfstype=btrfs
   module_path: boot():/initramfs-linux.img" > $LIMINE_CONF
 
 if [ -n "$ROOT_UUID" ]; then
