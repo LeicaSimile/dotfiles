@@ -39,7 +39,7 @@ mount --mkdir "$PART_BOOT" /mnt/boot
 sed -i '/\[extra-testing\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 
-pacstrap -K /mnt base base-devel linux linux-firmware sudo git curl nvidia-open lib32-nvidia-utils amd-ucode arch-install-scripts gvim limine efibootmgr snapper snap-pac btrfs-assistant openssh dhcpcd networkmanager bluez pipewire pipewire-pulse pipewire-jack wireplumber noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup steam
+pacstrap -K /mnt base base-devel linux linux-firmware linux-headers sudo git curl nvidia-open-dkms amd-ucode arch-install-scripts gvim limine efibootmgr snapper snap-pac btrfs-assistant openssh dhcpcd networkmanager bluez pipewire pipewire-pulse pipewire-jack wireplumber noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup
 
 # Init fstab config
 genfstab -U /mnt > /mnt/etc/fstab
