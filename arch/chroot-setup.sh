@@ -11,6 +11,10 @@ sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 # Create user
 useradd -mG wheel "$MAIN_USER"
 
+# Create snapper config
+snapper -c root --no-dbus create-config /
+sed -i '/TIMELINE_CREATE=/s/"yes"/"no"/' /etc/snapper/configs/root
+
 # Mount other drives
 USER_ID="$(id -u $MAIN_USER)"
 mount --mkdir -o uid=${USER_ID},gid=${USER_ID} /dev/sda2 /mnt/warden
