@@ -100,6 +100,7 @@ systemctl enable bluetooth
 systemctl enable dhcpcd
 systemctl enable greetd
 systemctl enable NetworkManager
+systemctl enable ufw
 
 SCRIPT_DEST=/home/$MAIN_USER/user-setup.sh
 echo "Cloning user setup script to: $SCRIPT_DEST"
