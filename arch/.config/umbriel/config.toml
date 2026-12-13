@@ -65,6 +65,18 @@ autostart = ["noctalia"]
 # Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
 # https://docs.noctalia.dev/umbriel/outputs/
 #
+
+# Main monitor
+[output.DP-4]
+mode = "3840x2160@60.000"
+position = [0, 0]
+scale = 1.5
+
+# TV
+[output.HDMI-A-2]
+mode = "1920x1080@60.000"
+
+
 # [output.DP-1]
 # mode = "2560x1440@144"
 # position = [0, 0]
