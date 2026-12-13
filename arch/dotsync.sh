@@ -1,16 +1,20 @@
 #!/bin/bash
 watch_paths=(
-  "~/.config/alacritty"
-  "~/.config/brave-flags.conf"
-  "~/.config/niri"
-  "~/.config/noctalia"
-  "~/.config/umbriel"
+  "$HOME/.config/alacritty"
+  "$HOME/.config/brave-flags.conf"
+  "$HOME/.config/niri"
+  "$HOME/.config/noctalia"
+  "$HOME/.config/xdg-desktop-portal"
+  "$HOME/.config/umbriel"
 )
-target_dir="$(dirname -- "$( readlink -f -- "$0"; )"; )"
+base_dir="$(dirname -- "$( readlink -f -- "$0"; )"; )"
 for x in "${watch_paths[@]}"
 do
-  if [[ "${x:0:2}" == "~/" ]]; then
+  if [[ $x == $HOME* ]]; then
+    extract_dir="$(dirname $x)"
+    target_dir="$base_dir/${extract_dir//"$HOME/"/}"
     echo "Copying ${x} to ${target_dir}/"
+    mkdir -p $target_dir
     cp -r "$x" "$target_dir/"
   fi
 done
