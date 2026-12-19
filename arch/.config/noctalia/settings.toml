@@ -42,7 +42,7 @@ order = [ "top" ]
         widget_spacing = 8
 
     [bar.top.monitor.tv]
-    match = "Sony"
+    match = "SONY TV"
     auto_hide = true
 
 [control_center]
