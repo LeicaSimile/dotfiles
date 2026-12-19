@@ -41,6 +41,10 @@ order = [ "top" ]
         padding = 8.0
         widget_spacing = 8
 
+    [bar.top.monitor.tv]
+    match = "Sony"
+    auto_hide = true
+
 [control_center]
 sidebar = "full"
 sidebar_section = "full"
@@ -49,10 +53,10 @@ width = 600
 [desktop_widgets]
 schema_version = 2
 widget_order = [
-    "desktop-widget-0000000000000001",
-    "desktop-widget-0000000000000002",
-    "desktop-widget-0000000000000003",
-    "desktop-widget-0000000000000004"
+    "main-audiobars",
+    "secondary-audiorings",
+    "main-audiorings",
+    "secondary-audiobars"
 ]
 
     [desktop_widgets.grid]
@@ -60,18 +64,18 @@ widget_order = [
     major_interval = 4
     visible = true
 
-    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    [desktop_widgets.widget.main-audiobars]
     box_height = 64.0
     box_width = 2176.0
-    cx = 1220.0
-    cy = 1400.0
+    cx = 1280.0
+    cy = 1394.0
     output = "DP-4"
-    placement_height = 1234.0
-    placement_width = 2194.0
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "audio_visualizer"
 
-        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        [desktop_widgets.widget.main-audiobars.settings]
         background = false
         background_color = "surface"
         background_opacity = 0.0
@@ -85,7 +89,7 @@ widget_order = [
         reversed = false
         show_when_idle = true
 
-    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    [desktop_widgets.widget.secondary-audiorings]
     box_height = 752.0
     box_width = 960.0
     cx = 1408.0
@@ -96,7 +100,7 @@ widget_order = [
     rotation = -0.0
     type = "fancy_audio_visualizer"
 
-        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        [desktop_widgets.widget.secondary-audiorings.settings]
         background = false
         background_opacity = 0.44
         bar_width = 0.80000000000000004
@@ -109,18 +113,18 @@ widget_order = [
         sensitivity = 1.5
         visualization_mode = "bars_rings"
 
-    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    [desktop_widgets.widget.main-audiorings]
     box_height = 780.0
     box_width = 1000.0
     cx = 1882.0
     cy = 270.0
     output = "DP-4"
-    placement_height = 1234.0
-    placement_width = 2194.0
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = -0.0
     type = "fancy_audio_visualizer"
 
-        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        [desktop_widgets.widget.main-audiorings.settings]
         background = false
         background_opacity = 0.44
         bar_width = 1.0
@@ -133,7 +137,7 @@ widget_order = [
         sensitivity = 1.5
         visualization_mode = "bars_rings"
 
-    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    [desktop_widgets.widget.secondary-audiobars]
     box_height = 64.0
     box_width = 1888.0
     cx = 960.0
@@ -144,7 +148,7 @@ widget_order = [
     rotation = 0.0
     type = "audio_visualizer"
 
-        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        [desktop_widgets.widget.secondary-audiobars.settings]
         background = false
         background_color = "surface"
         background_opacity = 0.0
@@ -185,7 +189,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1" ]
     box_width = 810.0
     cx = 1097.0
     cy = 1052.0
-    output = "DP-1"
+    output = "DP-4"
     placement_height = 1234.0
     placement_width = 2194.0
     rotation = 0.0
@@ -212,7 +216,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1" ]
     box_width = 810.0
     cx = 960.0
     cy = 807.0
-    output = "HDMI-A-1"
+    output = "HDMI-A-2"
     placement_height = 1080.0
     placement_width = 1920.0
     rotation = 0.0
