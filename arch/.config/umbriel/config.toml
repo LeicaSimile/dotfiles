@@ -342,6 +342,7 @@ struts.bottom = 58
 
 [layout.scrolling]
 default_extent_fraction = 0.5
+center_underfull_strip = false
 # Center the window picked in the overview, as column-center would.
 # center_on_overview_select = true
 

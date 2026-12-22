@@ -10,3 +10,6 @@ makepkg -si
 
 # Install AUR packages
 paru -Sy brave-origin-bin
+
+# Enable noctalia plugins
+noctalia msg plugins enable noctalia/screen_recorder

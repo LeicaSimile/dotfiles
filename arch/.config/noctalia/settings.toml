@@ -24,7 +24,7 @@ order = [ "top" ]
     font_weight = 400
     layer = "overlay"
     shadow = false
-    start = [ "launcher", "screenshot", "workspaces", "media" ]
+    start = [ "launcher", "screenshot", "recorder", "workspaces", "media" ]
     thickness = 32
     widget_spacing = 16
 
@@ -244,6 +244,9 @@ force = true
 temperature_day = 3000
 temperature_night = 2800
 
+[plugins]
+enabled = [ "noctalia/screen_recorder" ]
+
 [shell]
 app_icon_color = "secondary"
 
@@ -313,6 +316,9 @@ show_label = false
 [widget.screenshot.actions]
 middle = "screenshot-annotate"
 scroll_down = "annotate"
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
 
 [widget.sysmon]
 stat = "gpu_usage"
