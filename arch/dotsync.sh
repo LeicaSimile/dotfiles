@@ -6,6 +6,7 @@ watch_paths=(
   "$HOME/.config/noctalia"
   "$HOME/.config/xdg-desktop-portal"
   "$HOME/.config/umbriel"
+  "$HOME/.config/user-dirs.dirs"
   "$HOME/.bashrc"
 )
 base_dir="$(dirname -- "$( readlink -f -- "$0"; )"; )"
