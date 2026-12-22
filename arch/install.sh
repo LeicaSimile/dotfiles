@@ -36,10 +36,10 @@ mount --mkdir -o compress=zstd:1,noatime,subvol=@var_cache $PART_ROOT /mnt/var/c
 mount --mkdir "$PART_BOOT" /mnt/boot
 
 # Enable pacman repositories
-sed -i '/\[extra-testing\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
+#sed -i '/\[extra-testing\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 sed -i '/\[multilib\]/{s/^#//; n; s/^#//}' /etc/pacman.conf
 
-pacstrap -K /mnt base base-devel linux linux-firmware linux-firmware-nvidia linux-headers sudo git curl nvidia-open-dkms nvidia-utils amd-ucode arch-install-scripts gvim limine efibootmgr snapper snap-pac btrfs-assistant openssh dhcpcd networkmanager bluez pipewire pipewire-pulse pipewire-jack wireplumber ufw noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup luciole wine wine-mono flatpak
+pacstrap -K /mnt base base-devel linux linux-firmware linux-firmware-nvidia linux-headers sudo git curl nvidia-open-dkms nvidia-utils amd-ucode arch-install-scripts gvim limine efibootmgr snapper snap-pac btrfs-assistant openssh dhcpcd networkmanager bluez pipewire pipewire-pulse pipewire-jack wireplumber ufw umbriel noctalia noctalia-greeter terminus-font less gvim udiskie alacritty rustup luciole wine wine-mono flatpak
 
 # Init fstab config
 genfstab -U /mnt > /mnt/etc/fstab

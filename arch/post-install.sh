@@ -9,4 +9,4 @@ rustup default stable
 makepkg -si
 
 # Install AUR packages
-paru -Sy brave-bin umbriel-git
+paru -Sy brave-bin
