@@ -9,4 +9,4 @@ rustup default stable
 makepkg -si
 
 # Install AUR packages
-paru -Sy brave-bin
+paru -Sy brave-origin-bin
