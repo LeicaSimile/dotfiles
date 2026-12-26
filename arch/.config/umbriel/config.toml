@@ -183,6 +183,9 @@ radius = 3
 [input.keyboard]
 numlock_toggle = true
 
+[input.tablet]
+enabled = true
+map_to_output = "DP-4"
 # Focus can follow the pointer across tiled, floating, and pinned windows.
 #
 # [input.focus]
