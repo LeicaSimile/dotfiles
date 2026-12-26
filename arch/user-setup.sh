@@ -2,6 +2,10 @@
 ln -s /mnt/royeaux/Pics ~/pics
 ln -s /mnt/royeaux/Videos ~/vids
 ln -s /mnt/warden/wailmer ~/music
+ln -s /mnt/warden/docs ~/docs
+mkdir ~/downloads
+mkdir ~/apps
+mkdir ~/src
 
 # Clone dotfiles
 cd ~
