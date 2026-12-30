@@ -2,6 +2,8 @@
 watch_paths=(
   "$HOME/.config/alacritty"
   "$HOME/.config/brave-flags.conf"
+  "$HOME/.config/gtk-3.0/settings.ini"
+  "$HOME/.config/gtk-4.0/settings.ini"
   "$HOME/.config/niri"
   "$HOME/.config/noctalia"
   "$HOME/.config/xdg-desktop-portal"
